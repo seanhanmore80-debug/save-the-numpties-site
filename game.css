@@ -1,0 +1,85 @@
+:root {
+  --pine: #103c32;
+  --leaf: #066448;
+  --lime: #d2fa45;
+  --paper: #fffbee;
+  --line: #c5d4b3;
+  --display: ui-rounded, "Arial Rounded MT Bold", "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box }
+body { margin: 0; color: var(--pine); background: var(--paper); font: 1.06rem/1.58 "Segoe UI", system-ui, sans-serif }
+.wrap { width: min(90%, 1140px); margin-inline: auto }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+img, picture { display: block }
+a { color: var(--leaf); font-weight: 700; text-underline-offset: .22em; text-decoration-thickness: .11em; overflow-wrap: anywhere }
+a:hover { color: #a83d0d }
+a:focus-visible { outline: 4px solid #ee7125; outline-offset: 4px }
+header { background: var(--pine) }
+nav, footer { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 2rem; font-size: .94rem }
+nav { min-height: 72px; padding-block: .65rem }
+nav a { text-decoration: none; color: white; padding-block: .3rem }
+nav a:hover { color: var(--lime); text-decoration: underline }
+.brand { display: flex; align-items: center; gap: .7rem; margin-right: auto; font: 950 1.35rem/1 var(--display); letter-spacing: -.045em; padding: 0 }
+.brand img { border-radius: 50% }
+h1, h2, h3, p, ol { margin: 0 }
+h1 { background: var(--pine); line-height: 1 }
+.cover { width: min(100%, 2000px); margin: auto; height: auto }
+h2, h3 { font: 950 clamp(2rem, 3.4vw, 3rem)/1.1 var(--display); letter-spacing: -.048em; text-wrap: balance }
+.launch, .contact { display: flex; align-items: center; justify-content: space-between; gap: 2rem }
+.launch { padding-block: clamp(2rem, 3.8vw, 3.4rem) }
+.kicker { font-size: .82rem; text-transform: uppercase; font-weight: 850; color: var(--leaf); letter-spacing: .13em }
+.launch h2 { font-size: clamp(2.25rem, 4.05vw, 3.8rem); margin: .35rem 0 .55rem }
+.launch h2 span { white-space: nowrap; color: var(--leaf) }
+.lead { font-size: clamp(1.1rem, 1.55vw, 1.33rem); line-height: 1.4; text-wrap: pretty }
+.store, .email { display: grid; gap: 1.1rem; text-align: center; flex-shrink: 0; font-size: .94rem; font-weight: 600 }
+.button { display: inline-flex; justify-content: center; align-items: center; gap: 1.25rem; min-height: 56px; padding: .85rem 1.6rem; background: var(--lime); border-radius: 100px; box-shadow: 0 5px 0 var(--pine); color: var(--pine); font: 850 1.14rem/1.25 var(--display); letter-spacing: -.025em; text-decoration: none }
+.button span { font-size: 1.5rem; line-height: 1 }
+.button:hover { background: #ffda5b; color: var(--pine) }
+.button:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--pine) }
+.shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1%; margin-bottom: clamp(2rem, 4vw, 3rem) }
+.shots img { width: 100%; height: auto; border: 6px solid white; border-radius: 1rem; box-shadow: 0 5px 0 #dfe6c9, 0 6px 16px #14352217 }
+.shots img:first-child { transform: rotate(-2deg) }
+.shots img:last-child { transform: rotate(2deg) }
+.play { text-align: center; padding-bottom: clamp(2.5rem, 5vw, 4rem) }
+.play p { max-width: 64ch; margin: .9rem auto 0; font-size: 1.12rem; text-wrap: pretty }
+#support { background: #eff4de; padding-block: clamp(2.25rem, 5vw, 4rem); border-block: 1px solid var(--line) }
+.guide { display: grid; grid-template-columns: 1fr 1fr; gap: 5%; padding-block: 2rem }
+h3 { font-size: 1.55rem; margin-bottom: .9rem; letter-spacing: -.036em }
+ol { padding-left: 1.25rem }
+li { padding-left: .3rem }
+li::marker { font-weight: 850; color: var(--leaf) }
+li + li, p + p { margin-top: .66rem }
+.contact { border-top: 1px solid var(--line); padding-top: 2rem; gap: 5% }
+.contact p { max-width: 68ch }
+.email .button { font-size: 1rem; min-height: 48px }
+footer { padding-block: 1.6rem }
+footer span { margin-right: auto }
+@media (max-width: 900px) {
+  .launch, .contact { flex-direction: column; gap: 1.5rem }
+  .launch { text-align: center }
+  .lead { text-wrap: balance }
+  .contact { align-items: start }
+  .guide { gap: 1.6rem }
+}
+@media (max-width: 720px) {
+  body { font-size: 1rem }
+  nav, footer { gap: .45rem 1.3rem; font-size: .875rem }
+  .brand { font-size: 1.15rem }
+  .brand img { width: 35px; height: 35px }
+  .cover { aspect-ratio: 16 / 9 }
+  .launch h2 { font-size: clamp(1.75rem, 7.35vw, 2.35rem) }
+  .launch { padding-block: 1.8rem 2.1rem }
+  .kicker { font-size: .75rem }
+  .shots { grid-template-columns: 1fr 1fr; gap: .65rem }
+  .shots img { border-width: 4px; border-radius: .75rem }
+  .shots img:first-child { grid-column: 1 / -1; transform: none }
+  .shots img:nth-child(2) { transform: rotate(-2deg) }
+  .play p { font-size: 1rem }
+  .guide { grid-template-columns: 1fr; padding-block: 1.6rem }
+  .email { align-self: center }
+}
+@media (max-width: 550px) {
+  nav, footer { justify-content: center }
+  .brand, footer span { width: 100%; margin: 0; justify-content: center; text-align: center }
+  .button { padding-inline: 1.25rem; font-size: 1.05rem }
+}
